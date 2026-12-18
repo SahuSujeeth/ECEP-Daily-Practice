@@ -1,0 +1,25 @@
+fork return value:
+on sucess : child process id,
+on fail : -1,
+
+Zombie Process:
+ Parent Sleep(10) - 1 2 3 4 5 6 7 8 9 10
+ Child  SLEPP(5)  - 1 2 3 4 5|<-------->
+                      ^       ZOMBIE process
+                      |
+                    died
+->If the process is competed , but the resource are not been cleared, it known as ZOMBIE process.
+
+Orphan Process:
+
+ =>Parent  Sleep(5)  - 1 2 3 4 5|
+ =>Child   Sleep(10) - 1 2 3 4 5 6 7 8 9 10
+                                |---------->Orphan
+
+->If the parent process is terminated, before the child process without waiting, the child process know as orphan process.
+->If the child becoming orphan process, the init process will clear the resource of the child process (clear by init clear).
+
+
+to see every details command -> ps -eal
+
+
